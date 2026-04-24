@@ -1,0 +1,47 @@
+<section class="mx-10">
+    <h1 class="text-3xl">{{country().name}}</h1>
+    <p class="text-xl">Población: {{country().population | number}}</p>
+</section>
+
+<section class="flex justify-center mx-10 my-5">
+
+    <div class="stats stats-vertical lg:stats-horizontal shadow">
+        @for (language of getLanguages(); track $index) {
+
+        <div class="stat ">
+            <div class="stat-title">Idioma</div>
+            <div class="stat-value">{{language}}</div>
+        </div>
+        }
+        <div class="stats shadow"></div>
+
+        <div class="stat">
+            <div class="stat-title">Región</div>
+            <div class="stat-value text-secondary">{{country().region}}</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-title">Subregión</div>
+            <div class="stat-value">{{country().subregion}}</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="flex justify-center my-5">
+    <div class="hover-3d">
+        <!-- content -->
+        <figure class="w-60 rounded-2xl">
+            <img src="{{country().flagSvg}}" alt="{{country().name}}" />
+        </figure>
+        <!-- 8 empty divs needed for the 3D effect -->
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</section>
