@@ -1,7 +1,9 @@
 <!--search-input-->
 <country-search-input 
 placeholder="Buscar por capital" 
-(value)="query.set($event)"/>
+(value)="query.set($event)"
+[initialValue]="query()"
+/>
 
 <!--list-->
 <country-list [countries]="countryResource.value() ?? []"
